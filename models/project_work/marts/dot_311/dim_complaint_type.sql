@@ -9,6 +9,10 @@ distinct_complaint_types AS (
 
     SELECT DISTINCT
         complaint_type,
+        CASE
+            WHEN descriptor IS NULL OR TRIM(descriptor) = '' THEN 'NONE'
+            ELSE TRIM(descriptor)
+        END AS descriptor
     FROM stg_311
     WHERE complaint_type IS NOT NULL
 
