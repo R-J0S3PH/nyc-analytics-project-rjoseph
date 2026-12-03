@@ -11,7 +11,6 @@ stg_second AS (
 
 -- Then union dates from the staging data together, collecting all poss dates
 all_dates AS (
-
     -- 311 service requests: dates in created_date in 311 data
     SELECT DISTINCT CAST(created_date AS DATE) AS full_date
     FROM stg_311
@@ -43,10 +42,7 @@ all_dates AS (
     SELECT DISTINCT CAST(record_date AS DATE) AS full_date
     FROM stg_second
     WHERE record_date IS NOT NULL
-
-    UNION DISTINCT
-
-),
+    ),
 
 -- Date dimension with NYC fiscal year, Jul 1 - Jun 30, diff from federal
 date_dimension AS (
