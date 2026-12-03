@@ -9,3 +9,8 @@ sources:
         description: |
           NYC 311 service requests for Dept of Transportation.
           One row per service request.
+      - name: source_restaurant_inspections
+        description: |
+          DOHMH restaurant inspection violations.
+          One row per violation cited during one inspection.
+          Inspections with no violations have one row with a null violation_code.
