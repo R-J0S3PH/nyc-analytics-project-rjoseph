@@ -25,7 +25,7 @@ all_locations AS (
     WHERE borough IS NOT NULL
        OR zip IS NOT NULL
 ),
-location_dimension AS (
+location_dimension AS ( -- creating surrogate keys
 
     SELECT
         {{ dbt_utils.generate_surrogate_key([

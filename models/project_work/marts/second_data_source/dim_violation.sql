@@ -1,6 +1,3 @@
--- Violation dimension for restaurant inspections
--- Grain: one row per distinct violation_code
-
 WITH stg_restaurant AS (
     SELECT * FROM {{ ref('stg_nyc_restaurant_inspections') }}
 ),
