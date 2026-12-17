@@ -29,10 +29,10 @@ enriched AS (
         -- Match is case insensitive
 
         CASE
-            WHEN LOWER(descriptor) LIKE '%sidewalk%' THEN 'sidewalk'
-            WHEN LOWER(descriptor) LIKE '%street%'   THEN 'street'
-            WHEN LOWER(descriptor) LIKE '%bike%'     THEN 'bike'
-            WHEN LOWER(descriptor) LIKE '%highway%'  THEN 'highway'
+            WHEN LOWER(complaint_type) LIKE '%sidewalk%' THEN 'sidewalk'
+            WHEN LOWER(complaint_type) LIKE '%street%'   THEN 'street'
+            WHEN LOWER(complaint_type) LIKE '%bike%'     THEN 'bike'
+            WHEN LOWER(complaint_type) LIKE '%highway%'  THEN 'highway'
             ELSE 'other'
         END AS complaint_category
 
